@@ -1,0 +1,21 @@
+# OS metadata
+.DS_Store
+._*
+Thumbs.db
+
+# Obsidian local UI state (vault notes and images stay tracked)
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+.obsidian/graph.json
+
+# Editors and temp files
+*.swp
+*.swo
+*~
+.idea/
+.vscode/
+
+# Python scratch
+__pycache__/
+*.py[cod]
+.venv/
