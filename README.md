@@ -6,7 +6,7 @@ Public gas-turbine performance datasets, literature notes, and cycle validation 
 
 | Engine | Topology | Status | Path |
 | :--- | :--- | :--- | :--- |
-| GE F404-GE-400 | Mixed-flow afterburning turbofan | Pending corpus transfer | `engines/f404/` |
+| GE F404-GE-400 | Mixed-flow afterburning turbofan | Active (8 PDFs, 8 notes, 3 ASME summaries; `targets.json` pending #2) | [engines/f404/README.md](engines/f404/README.md) |
 
 ## Repository Layout
 
