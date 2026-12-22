@@ -147,7 +147,7 @@ Comparison of the MCAS Iwakuni Ground Idle test cell data against substantiated 
 | **Turbine Exit Total Pressure ($PT_{5.6}$)** | $15.1\text{ psia}$ [M-DIR] | *Not reported* | $\approx 42\text{ psia}$ |
 | **Turbine Temp ($T_5$)** | $444^\circ\text{C}$ ($1,291^\circ\text{R}$) [M-DIR] *(unverified station)* | *Not reported* | $1,692 - 1,746^\circ\text{R}$ (LPT inlet $Tt_{45}$) [M-PLOT] (Henry 1988) |
 | **Core Fuel Flow ($W_f$)** | $941\text{ pph}$ ($0.261\text{ lbm/s}$) [M-DIR] | *Not reported* | $\approx 8,500\text{ pph}$ [M-SPEC] |
-| **Nozzle Position ($A_8$)** | $75.7\%$ open [M-DIR] | $400\text{ in}^2$ [M-MOD] (p. 8) | $\approx 232 - 249\text{ in}^2$ [M-DIR] (TM-4538, TM-4140) |
+| **Nozzle Position ($A_8$)** | $75.7\%$ open [M-DIR] | $400\text{ in}^2$ [M-MOD] (p. 8) | $\approx 232 - 249\text{ in}^2$ [M-MOD] (TM-4538, TM-4140) |
 
 *Note on Johnson (1990) Flight Idle Data:* NASA TM-4240 developed a simplified real-time dynamic simulation model whose tabular lookup blocks only recorded steady-state gross thrust ($FG$), ram drag ($F_{\text{ram}}$), nozzle pressure ratio (NPR), nozzle throat area ($A_8$), and installation drags as functions of Mach, altitude, and PLA (breakpoints: flight idle $31^\circ$, Mil power $87^\circ$, Min AB, Max AB). Internal turbomachinery spool speeds, station pressures, gas temperatures, and fuel flows were not included in the simple model tables and are therefore designated as *Not reported* rather than speculative.
 
