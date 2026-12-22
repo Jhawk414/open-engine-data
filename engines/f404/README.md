@@ -9,6 +9,7 @@ This folder operates as a standalone Obsidian knowledge vault. Markdown notes li
 ```
 engines/f404/
 ├── README.md                      # Vault root and master index
+├── calibration_targets.yml        # Targets for f404.studio.load_targets()
 ├── md/                            # Converted technical papers in Obsidian markdown
 │   ├── images/                    # Extracted figure image assets
 │   │   ├── ada164562/             # Figures for Frith (1985)
@@ -145,8 +146,8 @@ Frith supplies the foundation for 0D thermodynamic station modeling: 3 fan stage
 - Probe suite contained three Pitot probes (87% Platinum / 13% Rhodium alloy) and two bare-wire thermocouples (Iridium vs 60% Iridium / 40% Rhodium alloy).
 - Data reduction applied normal shock corrections to Pitot readings (15% total pressure loss at supersonic exit speeds) and radiation corrections to thermocouples (+10 °R at 1,500 °R; +100 °R at 3,000 °R).
 - Test conditions:
-  - Condition 1: Mach 0.30 at 30,000 ft ($PT_1 = 4.65\text{ psia}$, $P_{\text{amb}} = 4.39\text{ psia}$, $TT_1 = 464.8^\circ\text{R}$).
-  - Condition 2: Mach 0.87 at 24,000 ft ($PT_1 = 9.30\text{ psia}$, $P_{\text{amb}} = 5.70\text{ psia}$, $TT_1 = 504.5^\circ\text{R}$).
+  - Condition 1: Mach 0.30 at 30,000 ft ($PT_1 = 4.65\text{ psia}$, $P_{\text{amb}} = 4.39\text{ psia}$, $TT_1 = 464.8^\circ\text{R}$, about 45 °R above standard day).
+  - Condition 2: Mach 0.87 at 24,000 ft ($PT_1 = 9.30\text{ psia}$, $P_{\text{amb}} = 5.70\text{ psia}$, $TT_1 = 504.5^\circ\text{R}$, about 5 °R above standard day).
 
 #### Key Measured Survey Results [M-DIR: Traversing Rake at Station R (2 in aft of nozzle exit), Figures 9, 10, 11]
 
@@ -589,7 +590,7 @@ The table below cross-indexes key performance metrics and aerothermodynamic para
 | **Overall Pressure Ratio (OPR)** | 25.0:1 | Sea Level Static, Design Point | [M-SPEC] Frith (1985), Powel (1990) | Design cycle pressure ratio |
 | **Fan Pressure Ratio (FPR)** | 4.1:1 (nominal 4:1) | Sea Level Static, Design Point | [M-SPEC] Frith (1985), Powel (1990) | 3-stage fan pressure ratio |
 | **High-Pressure Compressor PR (HPC PR)** | 6.0:1 (nominal 6.3:1) | Sea Level Static, Design Point | [M-SPEC] Frith (1985) | 7-stage core compressor pressure ratio |
-| **Fan Rotor Speed ($N_1$)** | 13,270 rpm | Sea Level Static, Design Point | [M-SPEC] Frith (1985); [M-DIR] Conners (1989) | 100% mechanical LP spool speed |
+| **Fan Rotor Speed ($N_1$)** | 13,270 rpm | Sea Level Static, Design Point | [M-SPEC] Frith (1985); Conners (1989, Table 1) lists it as the sensor full scale | 100% mechanical LP spool speed |
 | **Core Rotor Speed ($N_2$)** | 16,810 rpm | Sea Level Static, Design Point | [M-SPEC] Frith (1985) | 100% mechanical HP spool speed |
 | **Turbine Inlet Temperature (TIT)** | 1,390 °C (2,994 °R / 1,663 K) | Sea Level Static, Design Point | [M-SPEC] Frith (1985) | Hot gas path thermodynamic design point |
 | **TIT Control Limit Ceiling** | 2,980 °R (1,382 °C / 1,656 K) | Flat-rated temperature ceiling | [M-SPEC] Frith (1985) | Flat-rated combustor exit limit |
@@ -597,7 +598,7 @@ The table below cross-indexes key performance metrics and aerothermodynamic para
 | **Dry Nozzle Throat Total Temp ($T_8$)** | 1,683 to 1,690 °R (935 to 939 K) | Climb Flight (M 0.32-0.89, 3.8k-32.3k ft, PLA 102°) | [M-MOD] Ennix et al. (1993, Table 2 via GE IFT) | Intermediate power 1D nozzle throat bulk temperature |
 | **Local Peak Plume Stagnation Temp** | 3,750 to 3,800 °R (2,083 to 2,111 K) | Altitude Chamber (M 0.30 at 30k ft, M 0.87 at 24k ft, Max A/B) | [M-DIR] Walton & Burcham (1986, Rake at Station 9+2in) | Local flame peak 1.0 to 2.5 in inside lip; NOT bulk 1D throat temperature |
 | **Centerline Plume Pressure Defect** | 20% to 45% total pressure drop | Altitude Chamber (M 0.30 at 30k ft, M 0.87 at 24k ft) | [M-DIR] Walton & Burcham (1986, Figures 9-11) | Turbine centerbody wake defect persisting through nozzle |
-| **Nozzle Throat Area ($A_8$) Span** | ~215 to 420 in² | Across flight and ground envelope | [M-DIR] Ray (1990), Conners (1989); [M-MOD] Johnson (1990) | Modulates from ~215 in² at IRP to ~420 in² at Max A/B |
+| **Nozzle Throat Area ($A_8$) Span** | ~220 to 420 in² | Across flight and ground envelope | [M-MOD] Conners (1989, Table 3); [M-PLOT] Johnson (1990, Figs 9-10) | Modulates from ~220 in² at IRP to ~420 in² at Max A/B |
 | **Nozzle Expansion Ratio ($AE_9/AE_8$)** | 1.24 to 1.49 | Across flight and ground envelope | [M-MOD] Ennix et al. (1993); [M-DIR] Walton & Burcham (1986) | Kinematic cam linkage limits |
 | **Nozzle Exit Mach Number ($M_9$)** | 1.69 to 1.81 | Flight climb and speed sweeps (M 0.32-0.92, 3.8k-32.3k ft) | [M-MOD] Ennix et al. (1993, Tables 2-4 via GE IFT) | Invariant supersonic nozzle exit Mach number |
 | **Customer Bleed Thrust Penalty** | -177 to -189 lbf / (lb/s bleed) | Edwards AFB Ground Stand (2,100 ft MSL, hot day, Military power) | [M-DIR] Yuhas & Ray (1992, Table 2) | HPC Station 3 customer bleed; doubles to -344 to -371 lbf at Max A/B |
@@ -614,6 +615,56 @@ The table below cross-indexes key performance metrics and aerothermodynamic para
 | **Ground Idle Turbine Temp ($T_5$)** | 444 °C (1,291 °R / 717 K) | Sea Level Static Test Cell ($\text{PLA} = 18.1^\circ$) | [M-DIR] MCAS Iwakuni (2017) | Ground idle thermocouple reading; station unverified (4.5 vs 5.0) |
 | **Ground Idle Nozzle Position ($A_8$)** | 75.7% open | Sea Level Static Test Cell ($\text{PLA} = 18.1^\circ$ & $21.4^\circ$) | [M-DIR] MCAS Iwakuni (2017) | Exhaust nozzle schedule at ground idle |
 | **Ground Idle Core Fuel Flow ($W_{f,\text{core}}$)** | 941 pph (0.261 lbm/s) | Sea Level Static Test Cell ($\text{PLA} = 18.1^\circ$) | [M-DIR] MCAS Iwakuni (2017) | Engine internal transmitter flow at idle |
+
+---
+
+## Calibration Targets
+
+[`calibration_targets.yml`](calibration_targets.yml) holds 70 targets in the schema read by `f404.studio.load_targets()` ([F404 ADR-0012](https://github.com/Jhawk414/F404/blob/main/docs/adr/0012-calibration-fitter.md)). It sets no fitting parameters, so pass them to `calibrate(config, parameters=...)`.
+
+This file is the canonical source for target values, sigmas and provenance. `docs/calibration/f404_targets.yml` in F404 is the earlier starter set and differs in places (for example, idle $N_2$ sigma is 150 rpm there and 220 rpm here).
+
+| Name prefix | Condition | Enabled / total | Sources | Held for |
+| :--- | :--- | :---: | :--- | :--- |
+| `sls_mil_` | `DESIGN` | 10 / 11 | Frith | $T_5$: station conflict below |
+| `gnd_idle_` | SLS, `throttle` 1500 °R | 0 / 6 | MCAS Frame 6 | F404#8; $T_5$ also has an unverified station |
+| `gnd_low_` | SLS, `throttle` 1530 °R | 0 / 5 | MCAS Frame 7 | Inferred throttle; repeats Frame 6 within about one sigma |
+| `flt_idle_` | `pla` 31 | 0 / 2 | Johnson | [F404#8](https://github.com/Jhawk414/F404/issues/8), [F404#25](https://github.com/Jhawk414/F404/issues/25) |
+| `part_` | `pla` 70 | 0 / 4 | Conners | F404#8, [F404#35](https://github.com/Jhawk414/F404/issues/35) |
+| `mil_` | `pla` 87, altitude | 0 / 25 | Conners, Ennix, Johnson, Ray, Walton | [F404#3](https://github.com/Jhawk414/F404/issues/3), F404#8, F404#35 |
+| `static_mil_` | `pla` 87, ground | 0 / 4 | Ennix, Yuhas | Installed thrust |
+| `max_ab_`, `static_max_ab_` | `pla` 130 | 0 / 13 | Frith, Conners, Johnson, Walton, Yuhas | F404#35 |
+
+**Why ground idle is held:** F404 currently freezes dry $A_8$ at the design throat, while the real nozzle is wide open at idle. Idle $N_1$ and $PS_3$ miss by more than 15 sigma and pull a joint fit away from the MIL spool speeds. Enable `gnd_idle_*` once F404#8 lands.
+
+### Station and Unit Mapping
+
+| Source quantity | Target `output` | Note |
+| :--- | :--- | :--- |
+| $PS_3$ | `hpc.Fl_O:stat:P` | Static. `Pt3` is the total pressure. |
+| $PT_{5.6}$, $PT_{558}$ | `lpt_duct.Fl_O:tot:P` | LPT discharge rake plane, taken as the mixer inlet |
+| $T_5$ | `Tt5` (disabled) | Frith Fig. 29, Walton and Yuhas place it at LPT discharge. Henry & Moffatt place it at the LPT inlet (`Tt45`). |
+| TIT | `T4` | Frith defines it as the combustor efflux temperature |
+| $A_8$ | `A8`, `inch**2` | Physical throat area. The MCAS 75.7% reading has no published area scale, so it is not a target. |
+| `WFCELL` | `Wf_core`, `lbm/h` | Facility meter, 666 pph. The engine transmitter `Wfcore` reads 941 pph; sigma is half the gap. |
+| $PT_9$, $TT_9$ (Walton) | `mixed_nozz.Fl_O:tot:P`, `:tot:T` | In-flight thrust program bars, not local rake readings |
+| `OPR` | `OPR` | Callable output, so `units` stays unset |
+
+### Condition Conventions
+
+- **PLA** uses the GE engine-level scale. Ennix prints the airframe scale, where 102° is MIL, so those rows use `pla: 87`. The Ennix rows between 75° and 100° have no published conversion and are left out.
+- **MIL and max A/B points use `pla`**, not `throttle`. A fixed throttle temperature gives `mil_Tt4` (dry) and `max_Tt7` (wet) no effect on the point.
+- **`dts` comes from reported inlet temperatures.** Walton Condition 1 is about +45 °R from standard, Condition 2 about +5 °R. MCAS is ambiguous: $T_1 = 26$ °C implies +20 °R and $T_0 = 39$ °F implies -20 °R, so the targets use 0 with wider speed sigmas. Ennix does not report ambient temperature.
+- **Sigma** describes the source value, not model error. Conners' thrusts come from GE's specification deck, so they carry the deck's scatter against measured thrust (Ray, Table 6) instead of sensor uncertainty.
+
+### Values the Schema Cannot Express
+
+| Data | Reason |
+| :--- | :--- |
+| Conners 30k ft / M 1.2 ($A_8 = 420.2$ in², $FN = 10{,}477$ lbf, max A/B) and 40k ft / M 1.6 | `TargetCondition.mach` must be below 1.0 |
+| Yuhas bleed slopes (-177 to -189 lbf per lb/s at MIL) | No customer-bleed input. The zero-bleed intercepts are included as `static_*`. |
+| Yuhas 92% $N_2$ points | Power is set by $N_2$, with no PLA reported |
+| Ennix $AE_9/AE_8$ | The model expands to ambient instead of following the nozzle cam, and has no area-ratio output |
 
 ---
 

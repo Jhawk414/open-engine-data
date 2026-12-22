@@ -1,0 +1,837 @@
+# Conventions, station mapping and exclusions: README.md, "Calibration Targets".
+# Values keep the units printed in the source. PLA is GE engine-level
+# (31 flight idle, 87 MIL, 130 max AB).
+description: >-
+  F404-GE-400 multi-condition calibration targets for f404.studio.load_targets().
+  Only SLS MIL is enabled. Fitting parameters are not set here;
+  pass them to calibrate().
+
+targets:
+  # ── SLS MIL (DESIGN): Frith (1985) ratings ────────────────────────────────
+  - name: sls_mil_fn
+    output: Fn
+    value: 10600.0
+    sigma: 100.0
+    units: lbf
+    condition: DESIGN
+    station: uninstalled net thrust
+    source: Frith (1985) AD-A164 562, Fig. 3
+    provenance: M-SPEC
+    notes: Pinned by fn_target; informative only when fn_target is a fitted parameter.
+
+  - name: sls_mil_tsfc
+    output: TSFC
+    value: 0.795
+    sigma: 0.015
+    units: lbm/h/lbf
+    condition: DESIGN
+    station: uninstalled dry TSFC
+    source: Frith (1985) AD-A164 562, Fig. 1 (0.81) and Fig. 3 (0.78)
+    provenance: M-SPEC
+    notes: Midpoint of two ratings in the same report; sigma spans both.
+
+  - name: sls_mil_w
+    output: W
+    value: 142.0
+    sigma: 2.0
+    units: lbm/s
+    condition: DESIGN
+    station: total engine inlet airflow
+    source: Frith (1985) AD-A164 562, Figs. 1 and 3
+    provenance: M-SPEC
+    notes: Powel (1990) quotes 145 lbm/s for the same variant.
+
+  - name: sls_mil_opr
+    output: OPR
+    value: 25.0
+    sigma: 0.5
+    condition: DESIGN
+    station: fan PR x HPC PR, total-to-total
+    source: Frith (1985) AD-A164 562, Fig. 3
+    provenance: M-SPEC
+    notes: The component ratings multiply to 24.6 (4.1 x 6.0, Fig. 3).
+
+  - name: sls_mil_fan_pr
+    output: fan_PR
+    value: 4.1
+    sigma: 0.1
+    condition: DESIGN
+    station: fan total-to-total pressure ratio
+    source: Frith (1985) AD-A164 562, Fig. 3
+    provenance: M-SPEC
+    notes: >-
+      Pinned by fan_PR; informative only when fan_PR is a fitted parameter, where it
+      separates fan from HPC work, which OPR alone cannot. No HPC PR target,
+      because the report gives both 6.0 and 6.3.
+
+  - name: sls_mil_bpr
+    output: BPR
+    value: 0.34
+    sigma: 0.05
+    condition: DESIGN
+    station: bypass-to-core mass-flow ratio at the splitter
+    source: Frith (1985) AD-A164 562, Features text and Fig. 3
+    provenance: M-SPEC
+
+  - name: sls_mil_n1
+    output: LP_Nmech
+    value: 13270.0
+    sigma: 133.0
+    units: rpm
+    condition: DESIGN
+    station: LP spool physical speed, 100%
+    source: Frith (1985) AD-A164 562, Fig. 3
+    provenance: M-SPEC
+    notes: >-
+      Pinned by LP_Nmech; informative only when LP_Nmech is a fitted parameter.
+      Sigma is 1% of full scale (Conners 1989, Table 1). The Fig. 29 IRP schedule
+      reads about 98-100% N1 at T1 = 519 degR.
+
+  - name: sls_mil_n2
+    output: HP_Nmech
+    value: 16810.0
+    sigma: 340.0
+    units: rpm
+    condition: DESIGN
+    station: HP spool physical speed, 100%
+    source: Frith (1985) AD-A164 562, Fig. 3
+    provenance: M-SPEC
+    notes: >-
+      Pinned by HP_Nmech; informative only when HP_Nmech is a fitted parameter.
+      N2 floats at MIL (Fig. 28), so SLS MIL may not sit at exactly 100%; sigma is 2%.
+
+  - name: sls_mil_tt3
+    output: Tt3
+    value: 520.0
+    sigma: 14.0
+    units: degC
+    condition: DESIGN
+    station: Station 3 HPC discharge total temperature
+    source: Frith (1985) AD-A164 562, Features text
+    provenance: M-SPEC
+    notes: Quoted as the temperature of compressor discharge cooling air; flight condition not stated.
+
+  - name: sls_mil_tt4
+    output: T4
+    value: 1390.0
+    sigma: 11.0
+    units: degC
+    condition: DESIGN
+    station: Station 4 combustor exit total temperature
+    source: Frith (1985) AD-A164 562, Features text and Fig. 3
+    provenance: M-SPEC
+    notes: >-
+      Frith defines TIT as the combustor efflux temperature, so this is Tt4, not Tt41.
+      Pinned by mil_Tt4; informative only when mil_Tt4 is a fitted parameter.
+
+  - name: sls_mil_tt5
+    output: Tt5
+    value: 1940.0
+    sigma: 30.0
+    units: degR
+    condition: DESIGN
+    station: Station 5 LPT discharge total temperature
+    source: Frith (1985) AD-A164 562, Fig. 29 (IRP schedule at T1 = 519 degR, sea level line)
+    provenance: M-PLOT
+    enabled: false
+    notes: >-
+      The figure axis is labelled LP turbine discharge. Held because Henry & Moffatt
+      (1988) define F404 T5 at the LPT inlet instead.
+
+  # ── Ground idle: MCAS Iwakuni (2017) Frame 6, PLA 18.1 ────────────────────
+  # Held: the model freezes dry A8 at the DESIGN throat, but the nozzle was 75.7%
+  # open (F404#8), so these targets pull a joint fit away from the MIL speeds.
+  # PLA below 31 is rejected by PlaSchedule, so Tt4 = 1500 R is a proxy (F404#25).
+  # Inlet temperature is ambiguous (T1 = 26 degC, T0AvgF = 39 degF, i.e. dts of
+  # +20 or -20 degR); dts = 0 is the midpoint and speed sigmas include +/-2%.
+  - name: gnd_idle_n1
+    output: LP_Nmech
+    value: 4089.0
+    sigma: 100.0
+    units: rpm
+    condition: &gnd_idle
+      {name: gnd_idle, alt: 0.0, mach: 0.001, dts: 0.0, mode: dry, throttle: 1500.0}
+    station: LP spool physical speed
+    source: MCAS Iwakuni (2017) test cell screen, Frame 6
+    provenance: M-DIR
+    enabled: false
+
+  - name: gnd_idle_n2
+    output: HP_Nmech
+    value: 10933.0
+    sigma: 220.0
+    units: rpm
+    condition: *gnd_idle
+    station: HP spool physical speed (65.0%)
+    source: MCAS Iwakuni (2017) test cell screen, Frame 6
+    provenance: M-DIR
+    enabled: false
+
+  - name: gnd_idle_ps3
+    output: hpc.Fl_O:stat:P
+    value: 36.2
+    sigma: 2.0
+    units: psi
+    condition: *gnd_idle
+    station: Station 3 HPC discharge static pressure (PS3, not Pt3)
+    source: MCAS Iwakuni (2017) test cell screen, Frame 6
+    provenance: M-DIR
+    enabled: false
+    notes: Sigma covers the unknown tap Mach number (Pt3/Ps3 about 1.02-1.04).
+
+  - name: gnd_idle_pt56
+    output: lpt_duct.Fl_O:tot:P
+    value: 15.1
+    sigma: 0.2
+    units: psi
+    condition: *gnd_idle
+    station: Station 5.6 LPT frame exit / mixer inlet total pressure
+    source: MCAS Iwakuni (2017) test cell screen, Frame 6
+    provenance: M-DIR
+    enabled: false
+
+  - name: gnd_idle_wf
+    output: Wf_core
+    value: 666.0
+    sigma: 140.0
+    units: lbm/h
+    condition: *gnd_idle
+    station: main combustor fuel flow, facility meter (WFCELL)
+    source: MCAS Iwakuni (2017) test cell screen, Frame 6
+    provenance: M-DIR
+    enabled: false
+    notes: >-
+      The engine transmitter (Wfcore) read 941 lbm/h on the same frame. Sigma is half
+      the unexplained difference.
+
+  - name: gnd_idle_t5
+    output: Tt5
+    value: 445.0
+    sigma: 10.0
+    units: degC
+    condition: *gnd_idle
+    station: T5 harness; assumed Station 5 LPT discharge, not verified for this display
+    source: MCAS Iwakuni (2017) test cell screen, Frame 6 (T5C and T5Ha)
+    provenance: M-DIR
+    enabled: false
+    notes: Held until the sensor station (Tt45 or Tt5) is confirmed.
+
+  # ── Low throttle: MCAS Iwakuni (2017) Frame 7, PLA 21.4 ───────────────────
+  # Held: throttle is inferred from the T5 rise over Frame 6 (+11 degC), and each
+  # change from Frame 6 is about one sigma or less, so enabling both frames mostly
+  # counts the same shared errors twice.
+  - name: gnd_low_n1
+    output: LP_Nmech
+    value: 4180.0
+    sigma: 100.0
+    units: rpm
+    condition: &gnd_low
+      {name: gnd_low, alt: 0.0, mach: 0.001, dts: 0.0, mode: dry, throttle: 1530.0}
+    station: LP spool physical speed
+    source: MCAS Iwakuni (2017) test cell screen, Frame 7
+    provenance: M-DIR
+    enabled: false
+
+  - name: gnd_low_n2
+    output: HP_Nmech
+    value: 11067.0
+    sigma: 220.0
+    units: rpm
+    condition: *gnd_low
+    station: HP spool physical speed (65.8%)
+    source: MCAS Iwakuni (2017) test cell screen, Frame 7
+    provenance: M-DIR
+    enabled: false
+
+  - name: gnd_low_ps3
+    output: hpc.Fl_O:stat:P
+    value: 38.4
+    sigma: 2.0
+    units: psi
+    condition: *gnd_low
+    station: Station 3 HPC discharge static pressure (PS3, not Pt3)
+    source: MCAS Iwakuni (2017) test cell screen, Frame 7
+    provenance: M-DIR
+    enabled: false
+
+  - name: gnd_low_pt56
+    output: lpt_duct.Fl_O:tot:P
+    value: 15.2
+    sigma: 0.2
+    units: psi
+    condition: *gnd_low
+    station: Station 5.6 LPT frame exit / mixer inlet total pressure
+    source: MCAS Iwakuni (2017) test cell screen, Frame 7
+    provenance: M-DIR
+    enabled: false
+
+  - name: gnd_low_wf
+    output: Wf_core
+    value: 681.0
+    sigma: 140.0
+    units: lbm/h
+    condition: *gnd_low
+    station: main combustor fuel flow, facility meter (WFCELL)
+    source: MCAS Iwakuni (2017) test cell screen, Frame 7
+    provenance: M-DIR
+    enabled: false
+    notes: Engine transmitter (Wfcore) read 946 lbm/h.
+
+  # ── Flight idle, PLA 31 (held: F404#8, #25) ───────────────────────────────
+  - name: flt_idle_a8_35k_m070
+    output: A8
+    value: 400.0
+    sigma: 15.0
+    units: inch**2
+    condition: &flt_idle_35k {name: flt_idle_35k_m070, alt: 35000.0, mach: 0.7, pla: 31.0}
+    station: Station 8 nozzle throat physical area
+    source: Johnson (1990) NASA TM-4240, first flight case text and Fig. 10(e)
+    provenance: M-MOD
+    enabled: false
+    notes: GE Dynamic Real Time Model schedule; 400 in2 also at Mach 0.2, 35,000 ft.
+
+  - name: flt_idle_fg_35k_m070
+    output: Fg
+    value: 1200.0
+    sigma: 150.0
+    units: lbf
+    condition: *flt_idle_35k
+    station: gross thrust, HARV nozzle (divergent section removed)
+    source: Johnson (1990) NASA TM-4240, Fig. 10(b)
+    provenance: M-PLOT
+    enabled: false
+    notes: Chart of GE Dynamic Real Time Model output.
+
+  # ── Part power, PLA 70: Conners (1989), WT method (held: F404#8, #35) ─────
+  # Conners ran GE's specification deck, not flight data. Sigmas here and in the
+  # MIL (6%) and max-AB (3%) thrust targets follow the spec-deck scatter against
+  # measured gross thrust in Ray (1990), Table 6. Fn includes ram recovery, bleed
+  # and power extraction but not spillage or nozzle drag.
+  - name: part_fn_10k_m040
+    output: Fn
+    value: 4904.0
+    sigma: 295.0
+    units: lbf
+    condition: {name: part_10k_m040, alt: 10000.0, mach: 0.4, pla: 70.0}
+    station: net thrust, excluding inlet spillage and nozzle drag
+    source: Conners (1989) NASA TM-4140, Table 2(a)
+    provenance: M-MOD
+    enabled: false
+
+  - name: part_fn_10k_m080
+    output: Fn
+    value: 4724.0
+    sigma: 285.0
+    units: lbf
+    condition: {name: part_10k_m080, alt: 10000.0, mach: 0.8, pla: 70.0}
+    station: net thrust, excluding inlet spillage and nozzle drag
+    source: Conners (1989) NASA TM-4140, Table 2(b)
+    provenance: M-MOD
+    enabled: false
+
+  - name: part_fn_30k_m090
+    output: Fn
+    value: 3395.0
+    sigma: 205.0
+    units: lbf
+    condition: {name: part_30k_m090, alt: 30000.0, mach: 0.9, pla: 70.0}
+    station: net thrust, excluding inlet spillage and nozzle drag
+    source: Conners (1989) NASA TM-4140, Table 2(c)
+    provenance: M-MOD
+    enabled: false
+
+  - name: part_fn_40k_m080
+    output: Fn
+    value: 2348.0
+    sigma: 140.0
+    units: lbf
+    condition: {name: part_40k_m080, alt: 40000.0, mach: 0.8, pla: 70.0}
+    station: net thrust, excluding inlet spillage and nozzle drag
+    source: Conners (1989) NASA TM-4140, Table 2(e)
+    provenance: M-MOD
+    enabled: false
+
+  # ── MIL at altitude, PLA 87 (held: F404#3, #8, #35) ───────────────────────
+  - name: mil_fn_10k_m040
+    output: Fn
+    value: 7318.0
+    sigma: 440.0
+    units: lbf
+    condition: {name: mil_10k_m040, alt: 10000.0, mach: 0.4, pla: 87.0}
+    station: net thrust, excluding inlet spillage and nozzle drag
+    source: Conners (1989) NASA TM-4140, Table 2(a)
+    provenance: M-MOD
+    enabled: false
+
+  - name: mil_fn_10k_m080
+    output: Fn
+    value: 7928.0
+    sigma: 475.0
+    units: lbf
+    condition: &mil_10k_m080 {name: mil_10k_m080, alt: 10000.0, mach: 0.8, pla: 87.0}
+    station: net thrust, excluding inlet spillage and nozzle drag
+    source: Conners (1989) NASA TM-4140, Table 2(b)
+    provenance: M-MOD
+    enabled: false
+
+  - name: mil_fg_10k_m080
+    output: Fg
+    value: 10499.0
+    sigma: 300.0
+    units: lbf
+    condition: *mil_10k_m080
+    station: in-flight gross thrust, WT method
+    source: Ray (1990) NASA TP-3001, Fig. 14(a), from the printed 5.37% = 563.8 lb band
+    provenance: M-MOD
+    enabled: false
+    notes: >-
+      X-29A level acceleration; Mach 0.80 is read from the chart and ambient temperature
+      is not reported. AP and SGTM methods read about 300 lb lower.
+
+  - name: mil_fn_30k_m090
+    output: Fn
+    value: 4547.0
+    sigma: 275.0
+    units: lbf
+    condition: &mil_30k_m090 {name: mil_30k_m090, alt: 30000.0, mach: 0.9, pla: 87.0}
+    station: net thrust, excluding inlet spillage and nozzle drag
+    source: Conners (1989) NASA TM-4140, Tables 2(c) and 3(a)
+    provenance: M-MOD
+    enabled: false
+
+  - name: mil_n1_30k_m090
+    output: LP_Nmech
+    value: 13187.2
+    sigma: 133.0
+    units: rpm
+    condition: *mil_30k_m090
+    station: LP spool physical speed
+    source: Conners (1989) NASA TM-4140, Table 3(a)
+    provenance: M-MOD
+    enabled: false
+
+  - name: mil_wf_30k_m090
+    output: Wf_core
+    value: 4590.1
+    sigma: 240.0
+    units: lbm/h
+    condition: *mil_30k_m090
+    station: main combustor fuel flow (WFE)
+    source: Conners (1989) NASA TM-4140, Table 3(a)
+    provenance: M-MOD
+    enabled: false
+
+  - name: mil_pt558_30k_m090
+    output: lpt_duct.Fl_O:tot:P
+    value: 27.95
+    sigma: 0.8
+    units: psi
+    condition: *mil_30k_m090
+    station: Station 5.58 LPT discharge rake plane total pressure
+    source: Conners (1989) NASA TM-4140, Table 3(a)
+    provenance: M-MOD
+    enabled: false
+
+  - name: mil_a8_30k_m090
+    output: A8
+    value: 231.9
+    sigma: 10.8
+    units: inch**2
+    condition: *mil_30k_m090
+    station: Station 8 nozzle throat physical area
+    source: Conners (1989) NASA TM-4140, Table 3(a)
+    provenance: M-MOD
+    enabled: false
+
+  - name: mil_a8_35k_m070
+    output: A8
+    value: 220.0
+    sigma: 15.0
+    units: inch**2
+    condition: {name: mil_35k_m070, alt: 35000.0, mach: 0.7, pla: 87.0}
+    station: Station 8 nozzle throat physical area
+    source: Johnson (1990) NASA TM-4240, Fig. 10(e)
+    provenance: M-PLOT
+    enabled: false
+    notes: Chart of GE Dynamic Real Time Model output.
+
+  - name: mil_fn_40k_m080
+    output: Fn
+    value: 2675.0
+    sigma: 160.0
+    units: lbf
+    condition: {name: mil_40k_m080, alt: 40000.0, mach: 0.8, pla: 87.0}
+    station: net thrust, excluding inlet spillage and nozzle drag
+    source: Conners (1989) NASA TM-4140, Table 2(e)
+    provenance: M-MOD
+    enabled: false
+
+  # Walton: altitude cell, dts from the reported TT1. PT9 is the in-flight thrust
+  # program bar on each chart, not the local rake readings.
+  - name: mil_pt9_30k_m030_hot
+    output: mixed_nozz.Fl_O:tot:P
+    value: 18.2
+    sigma: 0.7
+    units: psi
+    condition: {name: mil_30k_m030_hot, alt: 30000.0, mach: 0.3, dts: 45.0, pla: 87.0}
+    station: Station 9 nozzle total pressure, 1D value
+    source: Walton & Burcham (1986) NASA TM-88273, Fig. 14 (IFT calculation)
+    provenance: M-PLOT
+    enabled: false
+    notes: TT1 = 464.8 degR.
+
+  - name: mil_pt9_24k_m087
+    output: mixed_nozz.Fl_O:tot:P
+    value: 33.8
+    sigma: 1.0
+    units: psi
+    condition: {name: mil_24k_m087, alt: 24000.0, mach: 0.87, dts: 5.0, pla: 87.0}
+    station: Station 9 nozzle total pressure, 1D value
+    source: Walton & Burcham (1986) NASA TM-88273, Fig. 19 (IFT calculation)
+    provenance: M-PLOT
+    enabled: false
+    notes: TT1 = 504.5 degR.
+
+  # Ennix: flight data through GE's in-flight thrust program. Printed PLA 102 is
+  # the airframe convention for MIL. Ambient temperature is not reported, so
+  # dts = 0 is assumed and thrust sigma is 5%.
+  - name: mil_fg_3850_m032
+    output: Fg
+    value: 9125.0
+    sigma: 455.0
+    units: lbf
+    condition: &climb1 {name: mil_3850_m032, alt: 3850.0, mach: 0.32, pla: 87.0}
+    station: in-flight gross thrust
+    source: Ennix et al. (1993) NASA TM-4538, Table 2
+    provenance: M-MOD
+    enabled: false
+
+  - name: mil_a8_3850_m032
+    output: A8
+    value: 274.6
+    sigma: 20.0
+    units: inch**2
+    condition: *climb1
+    station: Station 8 nozzle throat physical area
+    source: Ennix et al. (1993) NASA TM-4538, Table 2
+    provenance: M-MOD
+    enabled: false
+
+  - name: mil_fg_7292_m061
+    output: Fg
+    value: 9703.2
+    sigma: 485.0
+    units: lbf
+    condition: &climb2 {name: mil_7292_m061, alt: 7292.0, mach: 0.61, pla: 87.0}
+    station: in-flight gross thrust
+    source: Ennix et al. (1993) NASA TM-4538, Table 2
+    provenance: M-MOD
+    enabled: false
+
+  - name: mil_a8_7292_m061
+    output: A8
+    value: 298.3
+    sigma: 20.0
+    units: inch**2
+    condition: *climb2
+    station: Station 8 nozzle throat physical area
+    source: Ennix et al. (1993) NASA TM-4538, Table 2
+    provenance: M-MOD
+    enabled: false
+
+  - name: mil_fg_12324_m068
+    output: Fg
+    value: 8810.1
+    sigma: 440.0
+    units: lbf
+    condition: &climb3 {name: mil_12324_m068, alt: 12324.0, mach: 0.68, pla: 87.0}
+    station: in-flight gross thrust
+    source: Ennix et al. (1993) NASA TM-4538, Table 2
+    provenance: M-MOD
+    enabled: false
+
+  - name: mil_a8_12324_m068
+    output: A8
+    value: 293.4
+    sigma: 20.0
+    units: inch**2
+    condition: *climb3
+    station: Station 8 nozzle throat physical area
+    source: Ennix et al. (1993) NASA TM-4538, Table 2
+    provenance: M-MOD
+    enabled: false
+
+  - name: mil_fg_22331_m077
+    output: Fg
+    value: 7380.7
+    sigma: 370.0
+    units: lbf
+    condition: &climb4 {name: mil_22331_m077, alt: 22331.0, mach: 0.77, pla: 87.0}
+    station: in-flight gross thrust
+    source: Ennix et al. (1993) NASA TM-4538, Table 2
+    provenance: M-MOD
+    enabled: false
+
+  - name: mil_a8_22331_m077
+    output: A8
+    value: 261.5
+    sigma: 20.0
+    units: inch**2
+    condition: *climb4
+    station: Station 8 nozzle throat physical area
+    source: Ennix et al. (1993) NASA TM-4538, Table 2
+    provenance: M-MOD
+    enabled: false
+
+  - name: mil_fg_32307_m089
+    output: Fg
+    value: 5726.0
+    sigma: 285.0
+    units: lbf
+    condition: &climb5 {name: mil_32307_m089, alt: 32307.0, mach: 0.89, pla: 87.0}
+    station: in-flight gross thrust
+    source: Ennix et al. (1993) NASA TM-4538, Table 2
+    provenance: M-MOD
+    enabled: false
+
+  - name: mil_a8_32307_m089
+    output: A8
+    value: 251.2
+    sigma: 20.0
+    units: inch**2
+    condition: *climb5
+    station: Station 8 nozzle throat physical area
+    source: Ennix et al. (1993) NASA TM-4538, Table 2
+    provenance: M-MOD
+    enabled: false
+
+  - name: mil_w8_32307_m089
+    output: mixed_nozz.Throat:stat:W
+    value: 66.4
+    sigma: 2.7
+    units: lbm/s
+    condition: *climb5
+    station: Station 8 nozzle throat mass flow (air plus fuel)
+    source: Ennix et al. (1993) NASA TM-4538, Table 2
+    provenance: M-MOD
+    enabled: false
+
+  - name: mil_npr_32307_m089
+    output: mixed_nozz.PR
+    value: 5.24
+    sigma: 0.2
+    condition: *climb5
+    station: Station 8 total pressure over ambient static
+    source: Ennix et al. (1993) NASA TM-4538, Table 2
+    provenance: M-MOD
+    enabled: false
+
+  - name: mil_tt8_32307_m089
+    output: mixed_nozz.Fl_O:tot:T
+    value: 1682.9
+    sigma: 35.0
+    units: degR
+    condition: *climb5
+    station: Station 8 mixed-stream total temperature
+    source: Ennix et al. (1993) NASA TM-4538, Table 2
+    provenance: M-MOD
+    enabled: false
+    notes: Nearly constant over the climb (1683-1690 degR), so only this point is listed.
+
+  # ── MIL, ground static, installed (held: installation effects not modelled) ─
+  - name: static_mil_fg_2350
+    output: Fg
+    value: 8717.7
+    sigma: 435.0
+    units: lbf
+    condition: &static_ennix {name: static_mil_2350, alt: 2350.0, mach: 0.0, pla: 87.0}
+    station: installed static gross thrust
+    source: Ennix et al. (1993) NASA TM-4538, Table 4
+    provenance: M-MOD
+    enabled: false
+    notes: Ambient temperature not reported.
+
+  - name: static_mil_a8_2350
+    output: A8
+    value: 264.0
+    sigma: 20.0
+    units: inch**2
+    condition: *static_ennix
+    station: Station 8 nozzle throat physical area
+    source: Ennix et al. (1993) NASA TM-4538, Table 4
+    provenance: M-MOD
+    enabled: false
+
+  # Yuhas: thrust stand, zero-bleed intercepts extrapolated from about 0.7 lbm/s.
+  # Pre-production engines with the HARV nozzle. Sigma is the left/right spread or 5%.
+  - name: static_mil_fn_left
+    output: Fn
+    value: 8774.0
+    sigma: 440.0
+    units: lbf
+    condition: {name: static_mil_left, alt: 2093.0, mach: 0.0, dts: 11.0, pla: 87.0}
+    station: installed static net thrust at zero customer bleed
+    source: Yuhas & Ray (1992) NASA TM-104247, Table 2 and Fig. 11
+    provenance: M-DIR
+    enabled: false
+
+  - name: static_mil_fn_right
+    output: Fn
+    value: 8690.0
+    sigma: 440.0
+    units: lbf
+    condition: {name: static_mil_right, alt: 2093.0, mach: 0.0, dts: 18.0, pla: 87.0}
+    station: installed static net thrust at zero customer bleed
+    source: Yuhas & Ray (1992) NASA TM-104247, Table 2 and Fig. 12
+    provenance: M-DIR
+    enabled: false
+
+  # ── Max AB, PLA 130 (held: F404#35 combustion efficiency) ─────────────────
+  # pla, not throttle: a fixed Tt7 throttle has zero sensitivity to max_Tt7.
+  - name: max_ab_fn_sls
+    output: Fn
+    value: 16000.0
+    sigma: 160.0
+    units: lbf
+    condition: &ab_sls {name: max_ab_sls, alt: 0.0, mach: 0.001, pla: 130.0}
+    station: uninstalled net thrust
+    source: Frith (1985) AD-A164 562, Figs. 1 and 3
+    provenance: M-SPEC
+    enabled: false
+    notes: The model default max_Tt7 is set for 17,700 lbf (the -402 rating).
+
+  - name: max_ab_tsfc_sls
+    output: TSFC
+    value: 1.845
+    sigma: 0.02
+    units: lbm/h/lbf
+    condition: *ab_sls
+    station: uninstalled TSFC, core plus afterburner fuel
+    source: Frith (1985) AD-A164 562, Fig. 1 (1.85) and Fig. 3 (1.84)
+    provenance: M-SPEC
+    enabled: false
+
+  - name: max_ab_fn_10k_m040
+    output: Fn
+    value: 11664.0
+    sigma: 350.0
+    units: lbf
+    condition: {name: max_ab_10k_m040, alt: 10000.0, mach: 0.4, pla: 130.0}
+    station: net thrust, excluding inlet spillage and nozzle drag
+    source: Conners (1989) NASA TM-4140, Table 2(a)
+    provenance: M-MOD
+    enabled: false
+
+  - name: max_ab_fn_10k_m080
+    output: Fn
+    value: 13892.0
+    sigma: 415.0
+    units: lbf
+    condition: {name: max_ab_10k_m080, alt: 10000.0, mach: 0.8, pla: 130.0}
+    station: net thrust, excluding inlet spillage and nozzle drag
+    source: Conners (1989) NASA TM-4140, Table 2(b)
+    provenance: M-MOD
+    enabled: false
+
+  - name: max_ab_fn_30k_m090
+    output: Fn
+    value: 8022.0
+    sigma: 240.0
+    units: lbf
+    condition: {name: max_ab_30k_m090, alt: 30000.0, mach: 0.9, pla: 130.0}
+    station: net thrust, excluding inlet spillage and nozzle drag
+    source: Conners (1989) NASA TM-4140, Table 2(c)
+    provenance: M-MOD
+    enabled: false
+
+  - name: max_ab_fn_40k_m080
+    output: Fn
+    value: 4654.0
+    sigma: 140.0
+    units: lbf
+    condition: {name: max_ab_40k_m080, alt: 40000.0, mach: 0.8, pla: 130.0}
+    station: net thrust, excluding inlet spillage and nozzle drag
+    source: Conners (1989) NASA TM-4140, Table 2(e)
+    provenance: M-MOD
+    enabled: false
+
+  - name: max_ab_a8_35k_m070
+    output: A8
+    value: 345.0
+    sigma: 15.0
+    units: inch**2
+    condition: {name: max_ab_35k_m070, alt: 35000.0, mach: 0.7, pla: 130.0}
+    station: Station 8 nozzle throat physical area
+    source: Johnson (1990) NASA TM-4240, Fig. 10(e)
+    provenance: M-PLOT
+    enabled: false
+    notes: Chart of GE Dynamic Real Time Model output.
+
+  - name: max_ab_pt9_30k_m030_hot
+    output: mixed_nozz.Fl_O:tot:P
+    value: 16.9
+    sigma: 0.7
+    units: psi
+    condition: &ab_30k_hot {name: max_ab_30k_m030_hot, alt: 30000.0, mach: 0.3, dts: 45.0, pla: 130.0}
+    station: Station 9 nozzle total pressure, 1D value
+    source: Walton & Burcham (1986) NASA TM-88273, Fig. 10(a) (IFT calculation)
+    provenance: M-PLOT
+    enabled: false
+
+  - name: max_ab_tt9_30k_m030_hot
+    output: mixed_nozz.Fl_O:tot:T
+    value: 3640.0
+    sigma: 150.0
+    units: degR
+    condition: *ab_30k_hot
+    station: Station 9 nozzle total temperature, 1D value
+    source: Walton & Burcham (1986) NASA TM-88273, Fig. 10(b) (IFT calculation)
+    provenance: M-PLOT
+    enabled: false
+    notes: >-
+      Sigma allows for the bar representing the core stream: at MIL the same bar
+      reads about 1900 degR, against 1683 degR mixed in Ennix (1993).
+
+  - name: max_ab_pt9_24k_m087
+    output: mixed_nozz.Fl_O:tot:P
+    value: 31.0
+    sigma: 1.0
+    units: psi
+    condition: &ab_24k {name: max_ab_24k_m087, alt: 24000.0, mach: 0.87, dts: 5.0, pla: 130.0}
+    station: Station 9 nozzle total pressure, 1D value
+    source: Walton & Burcham (1986) NASA TM-88273, Fig. 16 (IFT calculation)
+    provenance: M-PLOT
+    enabled: false
+
+  - name: max_ab_tt9_24k_m087
+    output: mixed_nozz.Fl_O:tot:T
+    value: 3670.0
+    sigma: 150.0
+    units: degR
+    condition: *ab_24k
+    station: Station 9 nozzle total temperature, 1D value
+    source: Walton & Burcham (1986) NASA TM-88273, Fig. 16 (IFT calculation)
+    provenance: M-PLOT
+    enabled: false
+
+  - name: static_max_ab_fn_left
+    output: Fn
+    value: 12873.0
+    sigma: 645.0
+    units: lbf
+    condition: {name: static_max_ab_left, alt: 2082.0, mach: 0.0, dts: 29.0, pla: 130.0}
+    station: installed static net thrust at zero customer bleed
+    source: Yuhas & Ray (1992) NASA TM-104247, Table 2 and Fig. 13
+    provenance: M-DIR
+    enabled: false
+
+  - name: static_max_ab_fn_right
+    output: Fn
+    value: 12033.0
+    sigma: 600.0
+    units: lbf
+    condition: {name: static_max_ab_right, alt: 2094.0, mach: 0.0, dts: 34.0, pla: 130.0}
+    station: installed static net thrust at zero customer bleed
+    source: Yuhas & Ray (1992) NASA TM-104247, Table 2 and Fig. 14
+    provenance: M-DIR
+    enabled: false
