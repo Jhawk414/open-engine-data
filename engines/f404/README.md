@@ -590,7 +590,7 @@ The table below cross-indexes key performance metrics and aerothermodynamic para
 | **Overall Pressure Ratio (OPR)** | 25.0:1 | Sea Level Static, Design Point | [M-SPEC] Frith (1985), Powel (1990) | Design cycle pressure ratio |
 | **Fan Pressure Ratio (FPR)** | 4.1:1 (nominal 4:1) | Sea Level Static, Design Point | [M-SPEC] Frith (1985), Powel (1990) | 3-stage fan pressure ratio |
 | **High-Pressure Compressor PR (HPC PR)** | 6.0:1 (nominal 6.3:1) | Sea Level Static, Design Point | [M-SPEC] Frith (1985) | 7-stage core compressor pressure ratio |
-| **Fan Rotor Speed ($N_1$)** | 13,270 rpm | Sea Level Static, Design Point | [M-SPEC] Frith (1985); [M-DIR] Conners (1989) | 100% mechanical LP spool speed |
+| **Fan Rotor Speed ($N_1$)** | 13,270 rpm | Sea Level Static, Design Point | [M-SPEC] Frith (1985); Conners (1989, Table 1) lists it as the sensor full scale | 100% mechanical LP spool speed |
 | **Core Rotor Speed ($N_2$)** | 16,810 rpm | Sea Level Static, Design Point | [M-SPEC] Frith (1985) | 100% mechanical HP spool speed |
 | **Turbine Inlet Temperature (TIT)** | 1,390 °C (2,994 °R / 1,663 K) | Sea Level Static, Design Point | [M-SPEC] Frith (1985) | Hot gas path thermodynamic design point |
 | **TIT Control Limit Ceiling** | 2,980 °R (1,382 °C / 1,656 K) | Flat-rated temperature ceiling | [M-SPEC] Frith (1985) | Flat-rated combustor exit limit |
@@ -621,6 +621,8 @@ The table below cross-indexes key performance metrics and aerothermodynamic para
 ## Calibration Targets
 
 [`calibration_targets.yml`](calibration_targets.yml) holds 70 targets in the schema read by `f404.studio.load_targets()` ([F404 ADR-0012](https://github.com/Jhawk414/F404/blob/main/docs/adr/0012-calibration-fitter.md)). It sets no fitting parameters, so pass them to `calibrate(config, parameters=...)`.
+
+This file is the canonical source for target values, sigmas and provenance. `docs/calibration/f404_targets.yml` in F404 is the earlier starter set and differs in places (for example, idle $N_2$ sigma is 150 rpm there and 220 rpm here).
 
 | Name prefix | Condition | Enabled / total | Sources | Held for |
 | :--- | :--- | :---: | :--- | :--- |
