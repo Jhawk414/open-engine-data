@@ -625,7 +625,7 @@ The table below cross-indexes key performance metrics and aerothermodynamic para
 | Name prefix | Condition | Enabled / total | Sources | Held for |
 | :--- | :--- | :---: | :--- | :--- |
 | `sls_mil_` | `DESIGN` | 10 / 11 | Frith | $T_5$: station conflict below |
-| `gnd_idle_` | SLS, `throttle` 1500 °R | 5 / 6 | MCAS Frame 6 | $T_5$: sensor station unverified |
+| `gnd_idle_` | SLS, `throttle` 1500 °R | 0 / 6 | MCAS Frame 6 | F404#8; $T_5$ also has an unverified station |
 | `gnd_low_` | SLS, `throttle` 1530 °R | 0 / 5 | MCAS Frame 7 | Inferred throttle; repeats Frame 6 within about one sigma |
 | `flt_idle_` | `pla` 31 | 0 / 2 | Johnson | [F404#8](https://github.com/Jhawk414/F404/issues/8), [F404#25](https://github.com/Jhawk414/F404/issues/25) |
 | `part_` | `pla` 70 | 0 / 4 | Conners | F404#8, [F404#35](https://github.com/Jhawk414/F404/issues/35) |
@@ -633,7 +633,7 @@ The table below cross-indexes key performance metrics and aerothermodynamic para
 | `static_mil_` | `pla` 87, ground | 0 / 4 | Ennix, Yuhas | Installed thrust |
 | `max_ab_`, `static_max_ab_` | `pla` 130 | 0 / 13 | Frith, Conners, Johnson, Walton, Yuhas | F404#35 |
 
-**Idle caution:** F404 currently freezes dry $A_8$ at the design throat, while the real nozzle is wide open at idle. Idle $N_1$ and $PS_3$ therefore miss by more than 15 sigma and pull a fit away from the MIL spool speeds. Fit SLS MIL alone, or disable `gnd_idle_*`, until F404#8 lands.
+**Why ground idle is held:** F404 currently freezes dry $A_8$ at the design throat, while the real nozzle is wide open at idle. Idle $N_1$ and $PS_3$ miss by more than 15 sigma and pull a joint fit away from the MIL spool speeds. Enable `gnd_idle_*` once F404#8 lands.
 
 ### Station and Unit Mapping
 

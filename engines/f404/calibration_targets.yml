@@ -3,7 +3,7 @@
 # (31 flight idle, 87 MIL, 130 max AB).
 description: >-
   F404-GE-400 multi-condition calibration targets for f404.studio.load_targets().
-  Only SLS MIL and ground idle are enabled. Fitting parameters are not set here;
+  Only SLS MIL is enabled. Fitting parameters are not set here;
   pass them to calibrate().
 
 targets:
@@ -135,6 +135,8 @@ targets:
       (1988) define F404 T5 at the LPT inlet instead.
 
   # ── Ground idle: MCAS Iwakuni (2017) Frame 6, PLA 18.1 ────────────────────
+  # Held: the model freezes dry A8 at the DESIGN throat, but the nozzle was 75.7%
+  # open (F404#8), so these targets pull a joint fit away from the MIL speeds.
   # PLA below 31 is rejected by PlaSchedule, so Tt4 = 1500 R is a proxy (F404#25).
   # Inlet temperature is ambiguous (T1 = 26 degC, T0AvgF = 39 degF, i.e. dts of
   # +20 or -20 degR); dts = 0 is the midpoint and speed sigmas include +/-2%.
@@ -148,7 +150,7 @@ targets:
     station: LP spool physical speed
     source: MCAS Iwakuni (2017) test cell screen, Frame 6
     provenance: M-DIR
-    notes: Nozzle was 75.7% open; the model freezes dry A8 at the DESIGN throat (F404#8).
+    enabled: false
 
   - name: gnd_idle_n2
     output: HP_Nmech
@@ -159,6 +161,7 @@ targets:
     station: HP spool physical speed (65.0%)
     source: MCAS Iwakuni (2017) test cell screen, Frame 6
     provenance: M-DIR
+    enabled: false
 
   - name: gnd_idle_ps3
     output: hpc.Fl_O:stat:P
@@ -169,6 +172,7 @@ targets:
     station: Station 3 HPC discharge static pressure (PS3, not Pt3)
     source: MCAS Iwakuni (2017) test cell screen, Frame 6
     provenance: M-DIR
+    enabled: false
     notes: Sigma covers the unknown tap Mach number (Pt3/Ps3 about 1.02-1.04).
 
   - name: gnd_idle_pt56
@@ -180,6 +184,7 @@ targets:
     station: Station 5.6 LPT frame exit / mixer inlet total pressure
     source: MCAS Iwakuni (2017) test cell screen, Frame 6
     provenance: M-DIR
+    enabled: false
 
   - name: gnd_idle_wf
     output: Wf_core
@@ -190,6 +195,7 @@ targets:
     station: main combustor fuel flow, facility meter (WFCELL)
     source: MCAS Iwakuni (2017) test cell screen, Frame 6
     provenance: M-DIR
+    enabled: false
     notes: >-
       The engine transmitter (Wfcore) read 941 lbm/h on the same frame. Sigma is half
       the unexplained difference.
