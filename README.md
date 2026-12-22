@@ -6,7 +6,7 @@ Public gas-turbine performance datasets, literature notes, and cycle validation 
 
 | Engine | Topology | Status | Path |
 | :--- | :--- | :--- | :--- |
-| GE F404-GE-400 | Mixed-flow afterburning turbofan | Active (8 PDFs, 8 notes, 3 ASME summaries; `targets.json` pending #2) | [engines/f404/README.md](engines/f404/README.md) |
+| GE F404-GE-400 | Mixed-flow afterburning turbofan | Active (8 PDFs, 8 notes, 3 ASME summaries; calibration targets YAML; `targets.json` pending #2) | [engines/f404/README.md](engines/f404/README.md) |
 
 ## Repository Layout
 
@@ -19,6 +19,7 @@ open-engine-data/
 └── engines/
     └── <engine>/                # One folder per engine family (e.g., f404/, cfm56/, v2500/)
         ├── README.md            # Engine index, technical summaries, tables, and citations
+        ├── calibration_targets.yml  # Fitter-ready targets (F404 only)
         ├── targets.json         # Planned: consolidated validation targets (pending ADR-0001)
         ├── md/                  # Converted public-domain/original notes and md/images/
         └── pdf/                 # Redistributable source PDFs
