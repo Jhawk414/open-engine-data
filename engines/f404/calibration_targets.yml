@@ -60,7 +60,8 @@ targets:
     source: Frith (1985) AD-A164 562, Fig. 3
     provenance: M-SPEC
     notes: >-
-      Separates fan from HPC work, which OPR alone cannot. No HPC PR target,
+      Pinned by fan_PR; informative only when fan_PR is a fitted parameter, where it
+      separates fan from HPC work, which OPR alone cannot. No HPC PR target,
       because the report gives both 6.0 and 6.3.
 
   - name: sls_mil_bpr
@@ -82,6 +83,7 @@ targets:
     source: Frith (1985) AD-A164 562, Fig. 3
     provenance: M-SPEC
     notes: >-
+      Pinned by LP_Nmech; informative only when LP_Nmech is a fitted parameter.
       Sigma is 1% of full scale (Conners 1989, Table 1). The Fig. 29 IRP schedule
       reads about 98-100% N1 at T1 = 519 degR.
 
@@ -94,7 +96,9 @@ targets:
     station: HP spool physical speed, 100%
     source: Frith (1985) AD-A164 562, Fig. 3
     provenance: M-SPEC
-    notes: N2 floats at MIL (Fig. 28), so SLS MIL may not sit at exactly 100%; sigma is 2%.
+    notes: >-
+      Pinned by HP_Nmech; informative only when HP_Nmech is a fitted parameter.
+      N2 floats at MIL (Fig. 28), so SLS MIL may not sit at exactly 100%; sigma is 2%.
 
   - name: sls_mil_tt3
     output: Tt3
