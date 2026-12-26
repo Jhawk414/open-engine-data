@@ -7,6 +7,8 @@ Public gas-turbine performance datasets, literature notes, and cycle validation 
 | Engine | Topology | Status | Path |
 | :--- | :--- | :--- | :--- |
 | GE F404-GE-400 | Mixed-flow afterburning turbofan | Active (8 PDFs, 8 notes, 3 ASME summaries; calibration targets YAML; `targets.json` pending #2) | [engines/f404/README.md](engines/f404/README.md) |
+| P&W F100-PW-100 / PW1128 | Mixed-flow afterburning turbofan | Draft (6 NASA PDFs, calibration targets YAML, dynamic/transient parameters; `md/` pending) | [engines/f100/README.md](engines/f100/README.md) |
+| GE F110-GE-129 | Mixed-flow afterburning turbofan | Draft (1 NASA PDF, 39 tabulated points, calibration targets YAML; `md/` pending) | [engines/f110/README.md](engines/f110/README.md) |
 
 ## Repository Layout
 
