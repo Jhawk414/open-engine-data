@@ -1,0 +1,110 @@
+# Conventions and station mapping: README.md, "Calibration Targets".
+# Values keep the units printed in the NASA source reports.
+# PLA uses the F100-PW-100 scale (20 deg idle, 83 deg MIL, 130 deg max AB).
+# Only sls_nom_* is enabled by default.
+description: >-
+  F100-PW-100 / PW1128 calibration targets and transient simulation parameters
+  from NASA TP-1034, TP-1069, TP-1228, TM X-3261, TM-79183, and TM-4426.
+
+targets:
+  # ── Design normalization constants (TP-1069 & TP-1228) ────────────────────
+  - name: sls_nom_fg_max
+    output: Fg
+    value: 25000.0
+    sigma: 500.0
+    units: lbf
+    condition: &sls_max
+      {name: sls_max_ab, alt: 0.0, mach: 0.001, dts: 0.0, mode: ab, pla: 130.0}
+    station: Nominal 111 kN (25,000 lbf) thrust class
+    source: Biesiadny et al. (1978) NASA TP-1069 and TP-1228, p. 2 and p. 6
+    provenance: M-SPEC
+    notes: Report normalization reference, not a single load-cell reading.
+
+  - name: sls_nom_wc_design
+    output: W
+    value: 217.0
+    sigma: 2.2
+    units: lbm/s
+    condition: &sls_mil
+      {name: sls_mil, alt: 0.0, mach: 0.001, dts: 0.0, mode: dry, pla: 83.0}
+    station: Design corrected inlet airflow (98.4 kg/s)
+    source: Biesiadny et al. (1978) NASA TP-1069 and TP-1228, p. 6 and p. 8
+    provenance: M-SPEC
+    notes: Sigma is 1% matching TP-1069/TP-1228 intermediate-power uncertainty.
+
+  # ── Cooling bleed fractions (TP-1034 Appendix B) ──────────────────────────
+  # Held: model inputs rather than measured outputs.
+  - name: tp1034_bleed_hpt
+    output: hpt_cool_frac
+    value: 0.01621
+    sigma: 0.002
+    condition: DESIGN
+    station: HPT cooling bleed fraction of core airflow (W2.2)
+    source: Szuch, Seldner, and Cwynar (1977) NASA TP-1034, Eq. B23
+    provenance: M-SPEC
+    enabled: false
+
+  - name: tp1034_bleed_lpt
+    output: lpt_cool_frac
+    value: 0.01436
+    sigma: 0.002
+    condition: DESIGN
+    station: LPT cooling bleed fraction of core airflow (W2.2)
+    source: Szuch, Seldner, and Cwynar (1977) NASA TP-1034, Eq. B24
+    provenance: M-SPEC
+    enabled: false
+
+  # ── Subsonic flight limit (TM-4426) ───────────────────────────────────────
+  - name: tm4426_mil_30k_wacc_cap
+    output: W
+    value: 246.0
+    sigma: 5.0
+    units: lbm/s
+    condition:
+      {name: mil_30k_m09, alt: 30000.0, mach: 0.9, dts: 0.0, mode: dry, pla: 83.0}
+    station: DEEC-calculated maximum fan airflow limit
+    source: Orme and Gilyard (1992) NASA TM-4426, p. 10
+    provenance: M-MOD
+    enabled: false
+    notes: CPSM estimated up to 4.5 lb/s higher midway through the acceleration.
+
+# Dynamic parameters from NASA TP-1034, Table I (F100-PW-100(3) / CCD 1103-1.0).
+# Kept outside `targets:` so steady-state loaders ignore them.
+dynamic_parameters:
+  source: Szuch, Seldner, and Cwynar (1977) NASA TP-1034, Table I
+  provenance: M-SPEC
+  rotor_inertias:
+    IH_N_cm_s2: 565.35
+    IL_N_cm_s2: 610.00
+  volumes_m3:
+    V3_compressor_discharge: 0.0468
+    V4_main_combustor: 0.0468
+    V4_1_interturbine: 0.6561
+    V6_mixing: 0.8470
+    V7_augmentor: 0.7128
+    V13_fan_duct: 1.427
+  time_constants_s:
+    tau_3_compressor_discharge_temp: 0.05
+    tau_13_duct_temp: 0.05
+  bleed_work_fractions:
+    KBLWHT: 0.6292
+    KBLWLT: 0.1114
+  fuel_heating_value_J_kg: 4.407e7
+  loss_coefficients:
+    KB_combustor: 0.00114
+    KPR5_lpt_discharge: 1.024
+    KAB_augmentor: 3.5659e-6
+    KN_nozzle_flow: 0.1509
+  transient_tests:
+    - name: tm_x_3261_sls_slam
+      source: NASA TM X-3261 (1975)
+      condition: {alt_ft: 0, mach: 0.0}
+      schedule: idle to MIL PLA ramp in 0.5 s (idle-area-reset on)
+    - name: tp1034_subsonic_slam_chop
+      source: NASA TP-1034 (1977), Figs. 20-23
+      conditions:
+        - {alt_ft: 0, mach: 0.0, idle_pla_deg: 20}
+        - {alt_ft: 10000, mach: 0.9, idle_pla_deg: 20}
+        - {alt_ft: 30000, mach: 0.9, idle_pla_deg: 20}
+        - {alt_ft: 45000, mach: 0.9, idle_pla_deg: 30}
+      schedule: step idle to 83 deg at t=0 s, hold 10 s, step back to idle
