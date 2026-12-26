@@ -1,0 +1,459 @@
+# Conventions and station mapping: README.md, "Calibration Targets".
+# Values keep the units printed in NASA TM-104326 (Holzman et al., 1996).
+# PLA uses the F110-GE-129 engine-level scale (20 deg idle, 85 deg intermediate).
+# Only static_mil_* is enabled by default; enable other modes individually when matching.
+description: >-
+  F110-GE-129 multi-mode calibration targets extracted from NASA TM-104326.
+  Only the ground static intermediate-power mode is enabled by default.
+
+targets:
+  # ── Ground static intermediate power (Table 4, Pt 13, PLA 85.2 deg) ───────
+  - name: static_mil_n1
+    output: LP_Nmech
+    value: 8215.0
+    sigma: 82.0
+    units: rpm
+    condition: &static_mil
+      {name: static_mil_2270ft, alt: 2270.0, mach: 0.001, dts: 6.7, mode: dry, pla: 85.2}
+    station: LP spool physical speed
+    source: Holzman et al. (1996) NASA TM-104326, Table 4(a), Pt 13
+    provenance: M-DIR
+    notes: 1% nominal sensor/run-to-run sigma.
+
+  - name: static_mil_n2
+    output: HP_Nmech
+    value: 14710.0
+    sigma: 147.0
+    units: rpm
+    condition: *static_mil
+    station: HP spool physical speed (98.5% per report text)
+    source: Holzman et al. (1996) NASA TM-104326, Table 4(a), Pt 13
+    provenance: M-DIR
+
+  - name: static_mil_pt25
+    output: fan.Fl_O:tot:P
+    value: 38.3
+    sigma: 1.6
+    units: psi
+    condition: *static_mil
+    station: Station 2.5 fan discharge total pressure
+    source: Holzman et al. (1996) NASA TM-104326, Table 4(a)/(b), Pt 13
+    provenance: M-DIR
+    notes: Sigma spans measured (38.3 psia) vs GE deck (39.9 psia).
+
+  - name: static_mil_ps3
+    output: hpc.Fl_O:stat:P
+    value: 314.0
+    sigma: 13.0
+    units: psi
+    condition: *static_mil
+    station: Station 3 HPC discharge static pressure (Ps3)
+    source: Holzman et al. (1996) NASA TM-104326, Table 4(a)/(b), Pt 13
+    provenance: M-DIR
+    notes: Sigma spans measured (313.8 psia) vs GE deck (327.0 psia).
+
+  - name: static_mil_wfe
+    output: Wf_core
+    value: 9385.0
+    sigma: 190.0
+    units: lbm/h
+    condition: *static_mil
+    station: Core engine fuel flow
+    source: Holzman et al. (1996) NASA TM-104326, Table 4(a)/(b), Pt 13
+    provenance: M-DIR
+    notes: Measured 9384.8 lb/h; GE deck 9262 lb/h.
+
+  - name: static_mil_a8
+    output: A8
+    value: 444.0
+    sigma: 5.0
+    units: inch**2
+    condition: *static_mil
+    station: Exhaust nozzle physical throat area
+    source: Holzman et al. (1996) NASA TM-104326, Table 4(a)/(b), Pt 13
+    provenance: M-DIR
+    notes: Measured 444 in2; GE deck 449 in2.
+
+  - name: static_mil_fg
+    output: Fg
+    value: 12696.0
+    sigma: 300.0
+    units: lbf
+    condition: *static_mil
+    station: Gross thrust (deck-calculated)
+    source: Holzman et al. (1996) NASA TM-104326, Table 4(c), Pt 13
+    provenance: M-MOD
+    notes: Output of GE deck R89AEB216; not load-cell thrust.
+
+  - name: static_mil_npr
+    output: NPR
+    value: 2.567
+    sigma: 0.05
+    condition: *static_mil
+    station: Nozzle pressure ratio (P8/Pamb)
+    source: Holzman et al. (1996) NASA TM-104326, Table 4(c), Pt 13
+    provenance: M-MOD
+
+  # ── Ground static idle (Table 4, Pt 1, PLA 20.4 deg) ──────────────────────
+  # Held: nozzle is unchoked and wide open at 965 in2.
+  - name: static_idle_n1
+    output: LP_Nmech
+    value: 3141.0
+    sigma: 50.0
+    units: rpm
+    condition: &static_idle
+      {name: static_idle_2270ft, alt: 2270.0, mach: 0.001, dts: 6.7, mode: dry, pla: 20.4}
+    station: LP spool physical speed
+    source: Holzman et al. (1996) NASA TM-104326, Table 4(a)/(b), Pt 1
+    provenance: M-DIR
+    enabled: false
+
+  - name: static_idle_n2
+    output: HP_Nmech
+    value: 10354.0
+    sigma: 170.0
+    units: rpm
+    condition: *static_idle
+    station: HP spool physical speed
+    source: Holzman et al. (1996) NASA TM-104326, Table 4(a)/(b), Pt 1
+    provenance: M-DIR
+    enabled: false
+
+  - name: static_idle_pt25
+    output: fan.Fl_O:tot:P
+    value: 15.9
+    sigma: 0.5
+    units: psi
+    condition: *static_idle
+    station: Station 2.5 fan discharge total pressure
+    source: Holzman et al. (1996) NASA TM-104326, Table 4(a)/(b), Pt 1
+    provenance: M-DIR
+    enabled: false
+
+  - name: static_idle_ps3
+    output: hpc.Fl_O:stat:P
+    value: 52.5
+    sigma: 2.5
+    units: psi
+    condition: *static_idle
+    station: Station 3 HPC discharge static pressure (Ps3)
+    source: Holzman et al. (1996) NASA TM-104326, Table 4(a)/(b), Pt 1
+    provenance: M-DIR
+    enabled: false
+
+  - name: static_idle_wfe
+    output: Wf_core
+    value: 1179.0
+    sigma: 65.0
+    units: lbm/h
+    condition: *static_idle
+    station: Core engine fuel flow
+    source: Holzman et al. (1996) NASA TM-104326, Table 4(a)/(b), Pt 1
+    provenance: M-DIR
+    enabled: false
+
+  - name: static_idle_a8
+    output: A8
+    value: 965.0
+    sigma: 10.0
+    units: inch**2
+    condition: *static_idle
+    station: Exhaust nozzle physical throat area
+    source: Holzman et al. (1996) NASA TM-104326, Table 4(a)/(b), Pt 1
+    provenance: M-DIR
+    enabled: false
+
+  # ── Ground static part power (Table 4, Pt 8, PLA 55.1 deg) ────────────────
+  - name: static_part_n1
+    output: LP_Nmech
+    value: 7207.0
+    sigma: 72.0
+    units: rpm
+    condition: &static_part
+      {name: static_part_2270ft, alt: 2270.0, mach: 0.001, dts: 6.7, mode: dry, pla: 55.1}
+    station: LP spool physical speed
+    source: Holzman et al. (1996) NASA TM-104326, Table 4(a)/(b), Pt 8
+    provenance: M-DIR
+    enabled: false
+
+  - name: static_part_n2
+    output: HP_Nmech
+    value: 13445.0
+    sigma: 135.0
+    units: rpm
+    condition: *static_part
+    station: HP spool physical speed
+    source: Holzman et al. (1996) NASA TM-104326, Table 4(a)/(b), Pt 8
+    provenance: M-DIR
+    enabled: false
+
+  - name: static_part_ps3
+    output: hpc.Fl_O:stat:P
+    value: 207.1
+    sigma: 5.0
+    units: psi
+    condition: *static_part
+    station: Station 3 HPC discharge static pressure (Ps3)
+    source: Holzman et al. (1996) NASA TM-104326, Table 4(a)/(b), Pt 8
+    provenance: M-DIR
+    enabled: false
+
+  - name: static_part_wfe
+    output: Wf_core
+    value: 5310.0
+    sigma: 260.0
+    units: lbm/h
+    condition: *static_part
+    station: Core engine fuel flow
+    source: Holzman et al. (1996) NASA TM-104326, Table 4(a)/(b), Pt 8
+    provenance: M-DIR
+    enabled: false
+
+  - name: static_part_fg
+    output: Fg
+    value: 7426.0
+    sigma: 200.0
+    units: lbf
+    condition: *static_part
+    station: Gross thrust (deck-calculated)
+    source: Holzman et al. (1996) NASA TM-104326, Table 4(c), Pt 8
+    provenance: M-MOD
+    enabled: false
+
+  - name: static_part_w8
+    output: W
+    value: 173.2
+    sigma: 4.0
+    units: lbm/s
+    condition: *static_part
+    station: Exhaust nozzle throat mass flow
+    source: Holzman et al. (1996) NASA TM-104326, Table 4(c), Pt 8
+    provenance: M-MOD
+    enabled: false
+
+  # ── CTC flight intermediate power (Table 5, PLA 85.0 deg) ─────────────────
+  - name: ctc_mil_a_oh_n1
+    output: LP_Nmech
+    value: 8470.0
+    sigma: 85.0
+    units: rpm
+    condition: &ctc_a_oh
+      {name: ctc_a_oh_3610ft_m056, alt: 3610.0, mach: 0.557, dts: 0.9, mode: dry, pla: 85.0}
+    station: LP spool physical speed
+    source: Holzman et al. (1996) NASA TM-104326, Table 5(a), Segment A OH
+    provenance: M-DIR
+    enabled: false
+
+  - name: ctc_mil_a_oh_ps3
+    output: hpc.Fl_O:stat:P
+    value: 440.0
+    sigma: 16.0
+    units: psi
+    condition: *ctc_a_oh
+    station: Station 3 HPC discharge static pressure (Ps3)
+    source: Holzman et al. (1996) NASA TM-104326, Table 5(a)/(b), Segment A OH
+    provenance: M-DIR
+    enabled: false
+
+  - name: ctc_mil_a_oh_wfe
+    output: Wf_core
+    value: 12911.0
+    sigma: 260.0
+    units: lbm/h
+    condition: *ctc_a_oh
+    station: Core engine fuel flow
+    source: Holzman et al. (1996) NASA TM-104326, Table 5(a)/(b), Segment A OH
+    provenance: M-DIR
+    enabled: false
+
+  - name: ctc_mil_a_oh_fg
+    output: Fg
+    value: 20401.0
+    sigma: 450.0
+    units: lbf
+    condition: *ctc_a_oh
+    station: Gross thrust (deck-calculated)
+    source: Holzman et al. (1996) NASA TM-104326, Table 5(c), Segment A OH
+    provenance: M-MOD
+    enabled: false
+
+  - name: ctc_mil_b_end_n1
+    output: LP_Nmech
+    value: 8566.0
+    sigma: 86.0
+    units: rpm
+    condition: &ctc_b_end
+      {name: ctc_b_end_7035ft_m095, alt: 7035.0, mach: 0.945, dts: 3.1, mode: dry, pla: 85.0}
+    station: LP spool physical speed
+    source: Holzman et al. (1996) NASA TM-104326, Table 5(a), Segment B End
+    provenance: M-DIR
+    enabled: false
+
+  - name: ctc_mil_b_end_ps3
+    output: hpc.Fl_O:stat:P
+    value: 501.0
+    sigma: 10.0
+    units: psi
+    condition: *ctc_b_end
+    station: Station 3 HPC discharge static pressure (Ps3)
+    source: Holzman et al. (1996) NASA TM-104326, Table 5(a)/(b), Segment B End
+    provenance: M-DIR
+    enabled: false
+
+  - name: ctc_mil_b_end_wfe
+    output: Wf_core
+    value: 14853.0
+    sigma: 300.0
+    units: lbm/h
+    condition: *ctc_b_end
+    station: Core engine fuel flow
+    source: Holzman et al. (1996) NASA TM-104326, Table 5(a)/(b), Segment B End
+    provenance: M-DIR
+    enabled: false
+
+  - name: ctc_mil_b_end_fg
+    output: Fg
+    value: 25462.0
+    sigma: 550.0
+    units: lbf
+    condition: *ctc_b_end
+    station: Gross thrust (deck-calculated)
+    source: Holzman et al. (1996) NASA TM-104326, Table 5(c), Segment B End
+    provenance: M-MOD
+    enabled: false
+
+  - name: ctc_mil_c_end_n1
+    output: LP_Nmech
+    value: 8556.0
+    sigma: 86.0
+    units: rpm
+    condition: &ctc_c_end
+      {name: ctc_c_end_12060ft_m095, alt: 12060.0, mach: 0.946, dts: 17.5, mode: dry, pla: 85.0}
+    station: LP spool physical speed
+    source: Holzman et al. (1996) NASA TM-104326, Table 5(a), Segment C End
+    provenance: M-DIR
+    enabled: false
+
+  - name: ctc_mil_c_end_ps3
+    output: hpc.Fl_O:stat:P
+    value: 422.0
+    sigma: 34.0
+    units: psi
+    condition: *ctc_c_end
+    station: Station 3 HPC discharge static pressure (Ps3)
+    source: Holzman et al. (1996) NASA TM-104326, Table 5(a)/(b), Segment C End
+    provenance: M-DIR
+    enabled: false
+    notes: Wide sigma spans measured (422 psia) vs GE deck (456 psia).
+
+  - name: ctc_mil_c_end_fg
+    output: Fg
+    value: 21343.0
+    sigma: 500.0
+    units: lbf
+    condition: *ctc_c_end
+    station: Gross thrust (deck-calculated)
+    source: Holzman et al. (1996) NASA TM-104326, Table 5(c), Segment C End
+    provenance: M-MOD
+    enabled: false
+
+  - name: ctc_mil_c_end_npr
+    output: NPR
+    value: 4.93
+    sigma: 0.1
+    condition: *ctc_c_end
+    station: Nozzle pressure ratio (P8/Pamb)
+    source: Holzman et al. (1996) NASA TM-104326, Table 5(c), Segment C End
+    provenance: M-MOD
+    enabled: false
+
+  # ── ANOPP part-power flyover (Table 6, alt ~3,740 ft) ─────────────────────
+  - name: anopp_part_g_oh_n1
+    output: LP_Nmech
+    value: 7306.0
+    sigma: 73.0
+    units: rpm
+    condition: &anopp_g_oh
+      {name: anopp_g_oh_3735ft_m080, alt: 3735.0, mach: 0.804, dts: 14.0, mode: dry, pla: 46.6}
+    station: LP spool physical speed
+    source: Holzman et al. (1996) NASA TM-104326, Table 6(a), Segment G OH
+    provenance: M-DIR
+    enabled: false
+
+  - name: anopp_part_g_oh_ps3
+    output: hpc.Fl_O:stat:P
+    value: 291.1
+    sigma: 6.0
+    units: psi
+    condition: *anopp_g_oh
+    station: Station 3 HPC discharge static pressure (Ps3)
+    source: Holzman et al. (1996) NASA TM-104326, Table 6(a)/(b), Segment G OH
+    provenance: M-DIR
+    enabled: false
+
+  - name: anopp_part_g_oh_wfe
+    output: Wf_core
+    value: 7221.0
+    sigma: 240.0
+    units: lbm/h
+    condition: *anopp_g_oh
+    station: Core engine fuel flow
+    source: Holzman et al. (1996) NASA TM-104326, Table 6(a)/(b), Segment G OH
+    provenance: M-DIR
+    enabled: false
+
+  - name: anopp_part_g_oh_fg
+    output: Fg
+    value: 13665.0
+    sigma: 300.0
+    units: lbf
+    condition: *anopp_g_oh
+    station: Gross thrust (deck-calculated)
+    source: Holzman et al. (1996) NASA TM-104326, Table 6(c), Segment G OH
+    provenance: M-MOD
+    enabled: false
+
+  - name: anopp_part_h_oh_n1
+    output: LP_Nmech
+    value: 7823.0
+    sigma: 78.0
+    units: rpm
+    condition: &anopp_h_oh
+      {name: anopp_h_oh_3745ft_m096, alt: 3745.0, mach: 0.955, dts: 12.1, mode: dry, pla: 55.6}
+    station: LP spool physical speed
+    source: Holzman et al. (1996) NASA TM-104326, Table 6(a), Segment H OH
+    provenance: M-DIR
+    enabled: false
+
+  - name: anopp_part_h_oh_ps3
+    output: hpc.Fl_O:stat:P
+    value: 382.0
+    sigma: 8.0
+    units: psi
+    condition: *anopp_h_oh
+    station: Station 3 HPC discharge static pressure (Ps3)
+    source: Holzman et al. (1996) NASA TM-104326, Table 6(a)/(b), Segment H OH
+    provenance: M-DIR
+    enabled: false
+
+  - name: anopp_part_h_oh_wfe
+    output: Wf_core
+    value: 9864.0
+    sigma: 200.0
+    units: lbm/h
+    condition: *anopp_h_oh
+    station: Core engine fuel flow
+    source: Holzman et al. (1996) NASA TM-104326, Table 6(a)/(b), Segment H OH
+    provenance: M-DIR
+    enabled: false
+
+  - name: anopp_part_h_oh_fg
+    output: Fg
+    value: 19373.0
+    sigma: 400.0
+    units: lbf
+    condition: *anopp_h_oh
+    station: Gross thrust (deck-calculated)
+    source: Holzman et al. (1996) NASA TM-104326, Table 6(c), Segment H OH
+    provenance: M-MOD
+    enabled: false
